@@ -4,5 +4,5 @@
 
 - 보기: https://edunity21.github.io/gfmr2/ — 접속한 화면에 맞춰 PC용(가로)·모바일용(세로) 영상이 자동으로 선택됩니다.
 - 직접 고르기: `?v=pc`, `?v=mobile`
-- 파일: `gfmr-onetake-pc.mp4`(1440×900), `gfmr-onetake-mobile.mp4`(540×1168)
+- 파일: `gfmr-onetake-pc.mp4`(1920×1080, 16:9), `gfmr-onetake-mobile.mp4`(540×1168)
 - 소개 페이지: https://edunity21.github.io/gfmr/
