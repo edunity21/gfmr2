@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>지프머, 지역에서 세계로 — 글로컬선도음악연구회 GFMR</title>
+<meta name="description" content="2026 디프머가 2027 지프머로. 글로컬선도음악연구회(GFMR) 소개 영상 · 3분 51초">
+<meta property="og:title" content="지프머, 지역에서 세계로 — 글로컬선도음악연구회 GFMR">
+<meta property="og:description" content="글로컬선도음악연구회(GFMR) 소개 영상 · 3분 51초">
+<meta property="og:image" content="https://edunity21.github.io/gfmr2/poster-pc.jpg">
+<meta name="theme-color" content="#0B1322">
+<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0B1322;color:#E8ECF4;font-family:system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;overflow:hidden}
+#v{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#0B1322}
+#start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:0 6vw max(9vh,48px);text-align:center;background:linear-gradient(180deg,rgba(7,12,23,0) 40%,rgba(7,12,23,.86) 86%);cursor:pointer}
+#start[hidden],#end[hidden]{display:none}
+#start b{font-size:clamp(15px,4vw,19px);font-weight:700;color:#0B1322;background:#E0A93B;border-radius:999px;padding:14px 28px;box-shadow:0 0 44px rgba(224,169,59,.4)}
+#start span{font-size:13px;color:#C6CEDC}
+#end{position:fixed;left:0;right:0;bottom:max(11vh,70px);display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 6vw}
+#end a,#end button{font:inherit;font-size:15px;font-weight:600;text-decoration:none;border-radius:999px;padding:12px 20px;cursor:pointer;border:1px solid #3B4C6E;background:rgba(11,19,34,.9);color:#E8ECF4}
+#end a.y{background:#E0A93B;border-color:#E0A93B;color:#0B1322}
+</style>
+</head>
+<body>
+<video id="v" playsinline controls preload="metadata"></video>
+<div id="start"><b>▶ 영상 보기</b><span>글로컬선도음악연구회 GFMR · 3분 51초 · 소리와 함께 보세요</span></div>
+<div id="end" hidden><button id="again" type="button">↻ 다시 보기</button><a class="y" href="https://edunity21.github.io/gfmr/apply.html">참여 신청하기 →</a><a href="https://edunity21.github.io/gfmr/">소개 페이지</a></div>
+<script>
+/* 접속 환경에 맞는 영상을 고른다: 세로로 긴 화면(휴대폰)은 모바일용, 가로로 넓은 화면은 PC용.
+   재생을 시작하기 전에는 화면을 돌리면 다시 고르고, 재생 중에는 바꾸지 않는다. ?v=pc / ?v=mobile 로 직접 고를 수도 있다 */
+const v = document.getElementById('v'), start = document.getElementById('start'), end = document.getElementById('end');
+const q = new URLSearchParams(location.search).get('v');
+let kind = '', begun = false;
+const pick = () => q === 'pc' || q === 'mobile' ? q : (innerWidth / innerHeight < 1 ? 'mobile' : 'pc');
+const load = () => { const k = pick(); if (k === kind) return; kind = k; v.poster = `poster-${k}.jpg`; v.src = `gfmr-onetake-${k}.mp4`; };
+load();
+addEventListener('resize', () => { if (!begun) load(); });
+start.addEventListener('click', () => { begun = true; start.hidden = true; v.play(); });
+v.addEventListener('play', () => { begun = true; start.hidden = true; end.hidden = true; });
+v.addEventListener('ended', () => { end.hidden = false; });
+document.getElementById('again').addEventListener('click', () => { v.currentTime = 0; v.play(); });
+</script>
+</body>
+</html>
