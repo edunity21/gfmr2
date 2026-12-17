@@ -24,7 +24,7 @@ html,body{height:100%;background:#0B1322;color:#E8ECF4;font-family:system-ui,-ap
 </style>
 </head>
 <body>
-<video id="v" playsinline controls preload="metadata"></video>
+<video id="v" playsinline controls controlslist="nodownload" preload="metadata"></video>
 <div id="start"><b>▶ 영상 보기</b><span>글로컬선도음악연구회 GFMR · 3분 51초 · 소리와 함께 보세요</span></div>
 <div id="end" hidden><button id="again" type="button">↻ 다시 보기</button><a class="y" href="https://edunity21.github.io/gfmr/apply.html">참여 신청하기 →</a><a href="https://edunity21.github.io/gfmr/">소개 페이지</a></div>
 <script>
@@ -41,6 +41,9 @@ start.addEventListener('click', () => { begun = true; start.hidden = true; v.pla
 v.addEventListener('play', () => { begun = true; start.hidden = true; end.hidden = true; });
 v.addEventListener('ended', () => { end.hidden = false; });
 document.getElementById('again').addEventListener('click', () => { v.currentTime = 0; v.play(); });
+/* 다운로드 버튼을 숨긴다: 재생기 메뉴의 '다운로드'(controlslist="nodownload")와 마우스 오른쪽 클릭의 '동영상 저장'.
+   파일 주소는 공개돼 있어 완전히 막지는 못하고, 쉽게 받아 가지 못하게 하는 정도다 */
+v.addEventListener('contextmenu', e => e.preventDefault());
 </script>
 </body>
 </html>
